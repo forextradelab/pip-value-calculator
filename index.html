@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Pip Value Calculator | حاسبة قيمة البيب</title>
+  <meta name="description" content="Free Forex pip value calculator. Instant pip value for any pair and lot. Pip value calculator, pip calculation. حاسبة قيمة البيب مجانية.">
+  <meta name="keywords" content="pip value calculator, pip calculation, forex pip, pip tool, حاسبة قيمة البيب، حساب البيب">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding: 2rem 0; }
+    .calc-card { max-width: 560px; margin: 0 auto; }
+    .result-panel { display: none; margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; }
+    .result-big { font-size: 1.75rem; font-weight: 700; color: #0d6efd; }
+    .footer-link { margin-top: 2rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="calc-card">
+      <h1 class="h4 mb-2">Free Pip Value Calculator</h1>
+      <p class="text-muted small mb-3">حاسبة قيمة البيب — Pip value for any pair and lot size.</p>
+
+      <div class="mb-3">
+        <label class="form-label">Currency pair</label>
+        <select class="form-select" id="pipCurrencyPair">
+          <option value="EURUSD" data-pip="0.0001">EUR/USD</option>
+          <option value="GBPUSD" data-pip="0.0001">GBP/USD</option>
+          <option value="USDJPY" data-pip="0.01">USD/JPY</option>
+          <option value="AUDUSD" data-pip="0.0001">AUD/USD</option>
+          <option value="XAUUSD" data-pip="0.01">XAU/USD (Gold)</option>
+          <option value="XAGUSD" data-pip="0.001">XAG/USD (Silver)</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Lot size</label>
+        <select class="form-select" id="pipLotType">
+          <option value="1">1 (Standard)</option>
+          <option value="0.1">0.1 (Mini)</option>
+          <option value="0.01">0.01 (Micro)</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div class="mb-3" id="customLotDiv" style="display:none">
+        <label class="form-label">Custom lot</label>
+        <input type="number" class="form-control" id="pipCustomLot" value="0.5" min="0.01" step="0.01">
+      </div>
+      <button class="btn btn-primary" onclick="calculatePipValue()">Calculate pip value</button>
+
+      <div id="pipResults" class="result-panel">
+        <div class="result-big" id="resultPipVal">—</div>
+        <div class="small text-muted">Per pip (account in USD)</div>
+        <div class="mt-2"><strong>10 pips:</strong> <span id="resultPip10">—</span></div>
+        <div><strong>50 pips:</strong> <span id="resultPip50">—</span></div>
+        <div><strong>100 pips:</strong> <span id="resultPip100">—</span></div>
+      </div>
+    </div>
+
+    <p class="footer-link text-center text-muted">
+      More tools: <a href="https://forextradelab.com">Forex Trade Lab</a> — Lot calculator, pivot point, P/L calculator.
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('pipLotType').addEventListener('change', function() {
+      document.getElementById('customLotDiv').style.display = this.value === 'custom' ? 'block' : 'none';
+    });
+
+    function calculatePipValue() {
+      var select = document.getElementById('pipCurrencyPair');
+      var pipSize = parseFloat(select.options[select.selectedIndex].dataset.pip);
+      var symbol = select.value;
+      var lotTypeVal = document.getElementById('pipLotType').value;
+
+      var lotSize = lotTypeVal === 'custom'
+        ? parseFloat(document.getElementById('pipCustomLot').value)
+        : parseFloat(lotTypeVal);
+
+      if (!lotSize || lotSize <= 0) {
+        alert('Please enter a valid lot size.');
+        return;
+      }
+
+      var contractSize = 100000;
+      if (symbol === 'XAUUSD') contractSize = 100;
+      else if (symbol === 'XAGUSD') contractSize = 5000;
+
+      var pipValue = pipSize * lotSize * contractSize;
+
+      document.getElementById('resultPipVal').textContent = '$' + pipValue.toFixed(2);
+      document.getElementById('resultPip10').textContent = '$' + (pipValue * 10).toFixed(2);
+      document.getElementById('resultPip50').textContent = '$' + (pipValue * 50).toFixed(2);
+      document.getElementById('resultPip100').textContent = '$' + (pipValue * 100).toFixed(2);
+      document.getElementById('pipResults').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

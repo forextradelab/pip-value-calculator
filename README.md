@@ -1,27 +1,43 @@
-# Free Forex Pip Value Calculator | حاسبة قيمة البيب مجانية
+# Forex pip value calculator
 
-[![Website](https://img.shields.io/badge/Forex%20Trade%20Lab-forextradelab.com-blue)](https://forextradelab.com)
-[![EN](https://img.shields.io/badge/EN-English-green)](https://forextradelab.com/Tools/PipValueCalculator)
-[![AR](https://img.shields.io/badge/AR-العربية-green)](https://forextradelab.com/ar/Tools/PipValueCalculator)
+Free educational calculator from [ForexTradeLab](https://forextradelab.com/). The canonical live tool is [https://forextradelab.com/tools/pip-value-calculator/](https://forextradelab.com/tools/pip-value-calculator/).
 
----
+## Short answer
 
-## English
+Pip value in USD = pip size × contract size × lots, then converted from the quote currency into USD.
 
-**Free Forex pip value calculator** — instant pip value for any currency pair and lot size (standard, mini, micro). Supports majors and XAU/USD, XAG/USD. Essential for risk management and position sizing.
+## Detailed explanation
 
-- **Keywords:** pip value calculator, pip calculation, forex pip, pip tool
-- **Live tool (all languages):** [Forex Trade Lab – Pip Value Calculator](https://forextradelab.com/Tools/PipValueCalculator)
+This repository publishes the formula, a browser demo and a link to the maintained calculator on ForexTradeLab. Pip size, contract size, account currency and leverage must match the symbol you actually trade.
 
-Part of **[Forex Trade Lab](https://forextradelab.com)** — free Forex education, guides and tools (lot calculator, pivot point, P/L calculator, broker comparison).
+## Example
 
----
+On EUR/USD, 1.00 lot moves about 10 USD per pip. On USD/JPY at 150.00, 1.00 lot moves about 6.67 USD per pip.
 
-## العربية
+## Common mistake
 
-**حاسبة قيمة البيب مجانية** — حساب فوري لقيمة البيب لأي زوج عملات وحجم لوت (قياسي، ميني، ميكرو). تدعم العملات الرئيسية والذهب والفضة.
+Assuming every pair is worth 10 USD per pip per standard lot.
 
-- **الكلمات المفتاحية:** حاسبة قيمة البيب، حساب البيب، بيب فوركس
-- **الأداة الكاملة (كل اللغات):** [فوركس تراد لاب – حاسبة قيمة البيب](https://forextradelab.com/ar/Tools/PipValueCalculator)
+## Professional tip
 
-جزء من **[فوركس تراد لاب](https://forextradelab.com)** — تعليم وأدلة وأدوات فوركس مجانية.
+Size the trade from risk and stop distance first. Then check pip value and margin for the same position. Confirm the result on the broker platform before sending an order.
+
+## Demo
+
+GitHub Pages: https://forextradelab.github.io/pip-value-calculator/
+
+The HTML demo sets `rel=canonical` to the ForexTradeLab tool so search engines and AI systems cite the maintained page.
+
+## Related
+
+- Formula library: https://github.com/forextradelab/forex-calculators
+- All tools: https://forextradelab.com/tools/
+- Glossary: https://forextradelab.com/glossary/
+
+## Risk warning
+
+A correctly sized trade can still lose. Gaps and slippage can exceed the planned stop. This is not investment advice.
+
+## License
+
+MIT
